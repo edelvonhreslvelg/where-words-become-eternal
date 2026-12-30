@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050306">
+<title>Where Words Become Forever</title>
+
+<style>
+:root {
+  --bg: #050306;
+  --wine: #74152f;
+  --burgundy: #a42b4d;
+  --pink: #e8a9bd;
+  --green: #42bd73;
+  --gold: #e6c45f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f0dce4;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+#matrix {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .28;
+  z-index: 0;
+}
+
+main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  min-height: 100svh;
+  padding: 55px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.eyebrow {
+  font: 11px monospace;
+  letter-spacing: 4px;
+  color: #bd8297;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(29px, 7vw, 55px);
+  font-weight: normal;
+  color: #f0c4d2;
+  text-shadow: 0 0 25px #85203f;
+}
+
+h2 {
+  font-size: clamp(25px, 6vw, 39px);
+  font-weight: normal;
+  color: #e8afc1;
+  text-shadow: 0 0 18px #68152f;
+}
+
+p {
+  line-height: 1.9;
+}
+
+.subtitle {
+  max-width: 480px;
+  color: #aa8492;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 2;
+}
+
+button {
+  background: #180912;
+  color: #edc0cf;
+  border: 1px solid #84314d;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-family: monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+  margin: 7px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:hover {
+  box-shadow: 0 0 20px #a32b50;
+  background: #32101f;
+}
+
+.small {
+  font: 10px monospace;
+  letter-spacing: 2px;
+  color: #886b79;
+  margin-top: 20px;
+}
+
+/* -------------------------
+   1. THE TYPOGRAPHY ROSE
+-------------------------- */
+
+#intro {
+  overflow: hidden;
+}
+
+.rose-container {
+  width: min(94vw, 480px);
+  height: min(105vw, 500px);
+  max-height: 500px;
+  margin: 10px 0;
+  perspective: 1000px;
+}
+
+#rose {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-style: preserve-3d;
+  animation: roseRotation 20s linear infinite;
+  filter: drop-shadow(0 0 10px #791b3b);
+  cursor: pointer;
+}
+
+#rose.paused {
+  animation-play-state: paused;
+}
+
+@keyframes roseRotation {
+  from {
+    transform: rotateY(0deg) rotateX(7deg);
+  }
+  to {
+    transform: rotateY(360deg) rotateX(7deg);
+  }
+}
+
+.rose-words {
+  fill: #a62d50;
+  font: 9px monospace;
+  letter-spacing: 1px;
+}
+
+.rose-inner {
+  fill: #d65b7c;
+  font: 8px monospace;
+  letter-spacing: .8px;
+}
+
+.stem-words {
+  fill: #48c879;
+  font: 10px monospace;
+  letter-spacing: 1px;
+}
+
+.leaf-words {
+  fill: #36a966;
+  font: 9px monospace;
+}
+
+#roseMessage {
+  min-height: 40px;
+  color: #d9a1b4;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* -------------------------
+   2. PASSWORD TERMINAL
+-------------------------- */
+
+#passwordSection {
+  background:
+    radial-gradient(ellipse at center, #0d281a, #050306 70%);
+}
+
+.terminal {
+  width: min(90vw, 340px);
+  background: #050b08;
+  border: 1px solid #26764a;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 0 30px #17643b30;
+}
+
+.terminal-heading {
+  font: 11px monospace;
+  letter-spacing: 2px;
+  color: #58d58b;
+  margin-bottom: 20px;
+}
+
+#display {
+  min-height: 45px;
+  color: #80e9a6;
+  font: 24px monospace;
+  letter-spacing: 8px;
+  padding: 10px;
+  border-bottom: 1px solid #26764a;
+  margin-bottom: 20px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.keypad button {
+  margin: 0;
+  border-color: #276344;
+  color: #7de8a6;
+  background: #07140c;
+  border-radius: 7px;
+  padding: 14px 5px;
+  font-size: 17px;
+}
+
+.keypad button:hover {
+  background: #143522;
+}
+
+#codeMessage {
+  min-height: 25px;
+  font: 11px monospace;
+  color: #6edb96;
+  margin-top: 17px;
+}
+
+/* -------------------------
+   3. MEMORY SECTIONS
+-------------------------- */
+
+.memory-section {
+  background:
+    radial-gradient(ellipse at center, #210c19, #050306 72%);
+}
+
+.memory-symbol {
+  font-size: 45px;
+  color: #df9db4;
+  text-shadow: 0 0 25px #a52c50;
+  animation: symbolPulse 3s ease-in-out infinite;
+}
+
+@keyframes symbolPulse {
+  50% { transform: scale(1.13); }
+}
+
+.memory-card {
+  width: min(90vw, 540px);
+  padding: 25px;
+  border: 1px solid #542039;
+  background: #110812c9;
+  border-radius: 16px;
+  box-shadow: 0 0 30px #4c10251c;
+  margin: 20px 0;
+}
+
+.memory-card p {
+  color: #dfb5c3;
+  font-size: clamp(15px, 3.5vw, 19px);
+}
+
+.memory-card strong {
+  color: #f2a9bf;
+  font-weight: normal;
+}
+
+.progress {
+  display: flex;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.progress span {
+  width: 22px;
+  height: 3px;
+  background: #482039;
+  border-radius: 5px;
+}
+
+.progress span.active {
+  background: #d56c8d;
+  box-shadow: 0 0 10px #d56c8d;
+}
+
+/* -------------------------
+   4. FINAL DANCE
+-------------------------- */
+
+#dance {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #1d1020, #040306 75%);
+}
+
+.dance-stage {
+  width: min(96vw, 560px);
+  height: min(100vw, 480px);
+  max-height: 480px;
+  margin: 15px 0;
+  perspective: 1000px;
+}
+
+#couple {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: danceTurn 8s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px #9b5578);
+}
+
+@keyframes danceTurn {
+  0%, 100% {
+    transform: rotateY(-12deg) rotateZ(-2deg);
+  }
+  50% {
+    transform: rotateY(12deg) rotateZ(2deg);
+  }
+}
+
+.dance-text {
+  font: 9px monospace;
+  letter-spacing: 1px;
+}
+
+.girl-dress {
+  fill: #eee8ec;
+}
+
+.girl-hair {
+  fill: #edca54;
+}
+
+.boy-suit {
+  fill: #a69da5;
+}
+
+.boy-hair {
+  fill: #a06a43;
+}
+
+.skin-code {
+  fill: #d9a8a0;
+}
+
+.final-love {
+  font: bold 27px monospace;
+  letter-spacing: 5px;
+  fill: #f0b5ca;
+  filter: drop-shadow(0 0 12px #c34e79);
+  animation: finalGlow 3s ease-in-out infinite;
+}
+
+@keyframes finalGlow {
+  50% {
+    opacity: .55;
+    filter: drop-shadow(0 0 25px #ef8cae);
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #715363;
+  font: 10px monospace;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<main>
+
+<!-- ==================================
+     SECTION 1: THE ROSE
+=================================== -->
+
+<section id="intro">
+
+  <div class="eyebrow">A universe made of words</div>
+
+  <h1>Where Words Become Forever</h1>
+
+  <p class="subtitle">
+    Some feelings deserve their own language.
+  </p>
+
+  <div class="rose-container">
+
+    <svg id="rose"
+      viewBox="0 0 400 500"
+      xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+
+        <!-- Curved text paths for each petal -->
+        <path id="petalLine1" d="M170 75 Q200 55 230 75"/>
+        <path id="petalLine2" d="M150 100 Q200 76 250 100"/>
+        <path id="petalLine3" d="M140 125 Q200 100 260 125"/>
+        <path id="petalLine4" d="M140 150 Q200 130 260 150"/>
+        <path id="petalLine5" d="M150 175 Q200 160 250 175"/>
+        <path id="petalLine6" d="M170 200 Q200 190 230 200"/>
+
+        <path id="stemPath"
+          d="M200 275 C180 340 220 400 200 475"/>
+
+        <path id="leftLeafPath"
+          d="M195 370 Q135 330 85 365"/>
+
+        <path id="rightLeafPath"
+          d="M205 410 Q265 365 315 395"/>
+
+      </defs>
+
+      <!-- STEM: letters only -->
+      <text class="stem-words">
+        <textPath href="#stemPath">
+          0101 { LOVE } 0101 &lt; DREAM &gt; 0110 { HEART }
+          0101 &lt; FOREVER &gt; 0110 { LOVE } 0101
+        </textPath>
+      </text>
+
+      <!-- LEAVES: letters only -->
+      <text class="leaf-words">
+        <textPath href="#leftLeafPath">
+          0101 GREEN LOVE 0110 DREAM 0101
+        </textPath>
+      </text>
+
+      <text class="leaf-words">
+        <textPath href="#rightLeafPath">
+          0110 HEART 0101 DREAM 0110 LOVE
+        </textPath>
+      </text>
+
+      <!-- Rose petals -->
+      <g id="outerPetals"></g>
+      <g id="innerPetals"></g>
+
+      <!-- The centre is also text -->
+      <g id="roseCentre"></g>
+
+    </svg>
+
+  </div>
+
+  <p id="roseMessage">
+    Touch the rose to discover its words.
+  </p>
+
+  <button onclick="toggleRose()">Pause the rose</button>
+
+  <button onclick="goTo('passwordSection')">
+    Follow the hidden path ↓
+  </button>
+
+  <p class="small">
+    EVERY PETAL HOLDS THE SAME LITTLE SECRET
+  </p>
+
+</section>
+
+
+<!-- ==================================
+     SECTION 2: PASSWORD
+=================================== -->
+
+<section id="passwordSection">
+
+  <div class="eyebrow">A secret is waiting</div>
+
+  <h2>The Hidden Door</h2>
+
+  <p class="subtitle">
+    Six numbers. One special date.
+    Find the combination to continue.
+  </p>
+
+  <div class="terminal">
+
+    <div class="terminal-heading">
+      SYSTEM ACCESS // PRIVATE MOMENT
+    </div>
+
+    <div id="display">______</div>
+
+    <div class="keypad">
+
+      <button onclick="pressKey('1')">1</button>
+      <button onclick="pressKey('2')">2</button>
+      <button onclick="pressKey('3')">3</button>
+
+      <button onclick="pressKey('4')">4</button>
+      <button onclick="pressKey('5')">5</button>
+      <button onclick="pressKey('6')">6</button>
+
+      <button onclick="pressKey('7')">7</button>
+      <button onclick="pressKey('8')">8</button>
+      <button onclick="pressKey('9')">9</button>
+
+      <button onclick="clearCode()">C</button>
+      <button onclick="pressKey('0')">0</button>
+      <button onclick="checkCode()">↵</button>
+
+    </div>
+
+    <div id="codeMessage">
+      ENTER THE SIX DIGIT CODE
+    </div>
+
+  </div>
+
+  <p class="small">
+    THE NEXT CHAPTER IS WAITING FOR YOU
+  </p>
+
+</section>
+
+
+<!-- ==================================
+     SECTION 3: MEMORY 1
+=================================== -->
+
+<section id="memory1" class="memory-section hidden">
+
+  <div class="memory-symbol">✧</div>
+
+  <div class="eyebrow">Chapter 01</div>
+
+  <h2>A Mind Full of Dreams</h2>
+
+  <div class="memory-card">
+
+    <p>
+      There is something special about a mind
+      that never stops wondering.
+    </p>
+
+    <p>
+      Your curiosity, your ideas and the way you
+      look at the world make you someone worth admiring.
+    </p>
+
+    <p>
+      <strong>
+        Never stop creating the things you imagine.
+      </strong>
+    </p>
+
+  </div>
+
+  <div class="progress">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <button onclick="goTo('memory2')">
+    Next memory →
+  </button>
+
+</section>
+
+
+<!-- ==================================
+     SECTION 4: MEMORY 2
+=================================== -->
+
+<section id="memory2" class="memory-section hidden">
+
+  <div class="memory-symbol">♞</div>
+
+  <div class="eyebrow">Chapter 02</div>
+
+  <h2>The Little Universe We Built</h2>
+
+  <div class="memory-card">
+
+    <p>
+      From chessboards and unexpected ideas
+      to plans that slowly became real.
+    </p>
+
+    <p>
+      I remember the excitement of seeing you
+      build your own project, and the moments
+      when we talked about how to make it better.
+    </p>
+
+    <p>
+      <strong>
+        I hope you always believe in what your mind can create.
+      </strong>
+    </p>
+
+  </div>
+
+  <div class="progress">
+    <span class="active"></span>
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <button onclick="goTo('memory3')">
+    Next memory →
+  </button>
+
+</section>
+
+
+<!-- ==================================
+     SECTION 5: MEMORY 3
+=================================== -->
+
+<section id="memory3" class="memory-section hidden">
+
+  <div class="memory-symbol">❄</div>
+
+  <div class="eyebrow">Chapter 03</div>
+
+  <h2>A Christmas to Remember</h2>
+
+  <div class="memory-card">
+
+    <p>
+      Sometimes a simple message can make
+      an ordinary day unforgettable.
+    </p>
+
+    <p>
+      Christmas brought back conversations,
+      laughter, games and little moments
+      that had been missed.
+    </p>
+
+    <p>
+      <strong>
+        Some memories become special simply
+        because of the moment they arrive.
+      </strong>
+    </p>
+
+  </div>
+
+  <div class="progress">
+    <span class="active"></span>
+    <span class="active"></span>
+    <span class="active"></span>
+    <span></span>
+  </div>
+
+  <button onclick="goTo('memory4')">
+    Next memory →
+  </button>
+
+</section>
+
+
+<!-- ==================================
+     SECTION 6: MEMORY 4
+=================================== -->
+
+<section id="memory4" class="memory-section hidden">
+
+  <div class="memory-symbol">★</div>
+
+  <div class="eyebrow">Chapter 04</div>
+
+  <h2>The Best Year</h2>
+
+  <div class="memory-card">
+
+    <p>
+      This year gave me moments I will always
+      carry with me.
+    </p>
+
+    <p>
+      The conversations, the laughter,
+      the little adventures, the dreams
+      and everything we shared.
+    </p>
+
+    <p>
+      <strong>
+        You made this the best year of my life.
+      </strong>
+    </p>
+
+    <p>
+      And I am grateful for the memories
+      that made it what it was.
+    </p>
+
+  </div>
+
+  <div class="progress">
+    <span class="active"></span>
+    <span class="active"></span>
+    <span class="active"></span>
+    <span class="active"></span>
+  </div>
+
+  <button onclick="goTo('dance')">
+    See the final scene ↓
+  </button>
+
+</section>
+
+
+<!-- ==================================
+     SECTION 7: FINAL DANCE
+=================================== -->
+
+<section id="dance" class="hidden">
+
+  <div class="eyebrow">The final chapter</div>
+
+  <h2>A Dance Written in Code</h2>
+
+  <p class="subtitle">
+    Two figures, a thousand letters,
+    and one final message.
+  </p>
+
+  <div class="dance-stage">
+
+    <svg id="couple"
+      viewBox="0 0 500 430"
+      xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+
+        <!-- Girl's dress silhouette -->
+        <clipPath id="girlDressClip">
+          <path d="
+            M155 145
+            Q120 170 125 225
+            L80 375
+            Q155 400 230 375
+            L190 220
+            Q205 170 175 145Z"/>
+        </clipPath>
+
+        <!-- Girl's head -->
+        <clipPath id="girlHeadClip">
+          <ellipse cx="166" cy="105" rx="34" ry="42"/>
+        </clipPath>
+
+        <!-- Girl's hair -->
+        <clipPath id="girlHairClip">
+          <path d="
+            M132 115
+            Q105 55 157 45
+            Q215 40 205 115
+            L210 185
+            Q187 158 180 120
+            Q155 160 132 115Z"/>
+        </clipPath>
+
+        <!-- Boy's suit -->
+        <clipPath id="boySuitClip">
+          <path d="
+            M295 145
+            Q330 130 355 150
+            L385 185
+            L420 285
+            L365 310
+            L350 225
+            L350 375
+            L270 375
+            L270 225
+            L250 290
+            L210 260
+            L255 175Z"/>
+        </clipPath>
+
+        <!-- Boy's head -->
+        <clipPath id="boyHeadClip">
+          <ellipse cx="330" cy="105" rx="35" ry="42"/>
+        </clipPath>
+
+        <!-- Boy's hair -->
+        <clipPath id="boyHairClip">
+          <path d="
+            M295 100
+            Q287 53 326 46
+            Q374 40 367 102
+            Q342 80 319 91
+            Q305 100 295 100Z"/>
+        </clipPath>
+
+      </defs>
+
+      <!-- Girl's dress made of text -->
+      <g clip-path="url(#girlDressClip)"
+         class="dance-text girl-dress"
+         id="girlDress"></g>
+
+      <!-- Girl's head made of text -->
+      <g clip-path="url(#girlHeadClip)"
+         class="dance-text skin-code"
+         id="girlFace"></g>
+
+      <!-- Girl's hair made of yellow text -->
+      <g clip-path="url(#girlHairClip)"
+         class="dance-text girl-hair"
+         id="girlHair"></g>
+
+      <!-- Boy's suit made of dark text -->
+      <g clip-path="url(#boySuitClip)"
+         class="dance-text boy-suit"
+         id="boySuit"></g>
+
+      <!-- Boy's head made of text -->
+      <g clip-path="url(#boyHeadClip)"
+         class="dance-text skin-code"
+         id="boyFace"></g>
+
+      <!-- Boy's hair made of brown text -->
+      <g clip-path="url(#boyHairClip)"
+         class="dance-text boy-hair"
+         id="boyHair"></g>
+
+      <!-- White shirt -->
+      <path d="M310 150 L330 170 L350 150
+        L342 250 L318 250Z"
+        fill="none" stroke="#ded6dc"
+        stroke-width="2"/>
+
+      <!-- Bow tie -->
+      <path d="M313 153 L330 166 L347 153
+        L339 181 L321 181Z"
+        fill="none" stroke="#b6aab3"
+        stroke-width="2"/>
+
+      <!-- Their embrace, made from letters -->
+      <text class="dance-text girl-dress">
+        <textPath id="embracePath"
+          href="#embraceCurve">
+          I LOVE YOU 0101 I LOVE YOU 0101
+          I LOVE YOU 0101 I LOVE YOU
+        </textPath>
+      </text>
+
+      <defs>
+        <path id="embraceCurve"
+          d="M165 175 Q240 100 330 175"/>
+      </defs>
+
+      <!-- Floating characters -->
+      <g fill="#c17d9a" font-family="monospace"
+         font-size="10" opacity=".8">
+        <text x="35" y="85">0101 DREAM 0110</text>
+        <text x="365" y="75">LOVE 0101 HEART</text>
+        <text x="25" y="330">0110 FOREVER</text>
+        <text x="370" y="345">0101 DREAM</text>
+      </g>
+
+    </svg>
+
+  </div>
+
+  <h2 class="final-love">I LOVE YOU</h2>
+
+  <p class="subtitle">
+    Some feelings do not need a thousand words.
+    Sometimes, three are enough.
+  </p>
+
+  <button onclick="goTo('intro')">
+    Return to the rose ↺
+  </button>
+
+</section>
+
+</main>
+
+<footer>
+  0101 · WHERE WORDS BECOME FOREVER · 0101
+</footer>
+
+
+<script>
+
+/* =================================
+   MATRIX BACKGROUND
+================================= */
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let drops = [];
+
+function resizeMatrix() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  drops = Array(Math.ceil(canvas.width / 18)).fill(1);
+}
+
+window.addEventListener("resize", resizeMatrix);
+resizeMatrix();
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(5,3,6,.16)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const chars = "0101{}<>LOVEHEART";
+
+  drops.forEach((y, i) => {
+    ctx.fillStyle = i % 3 === 0 ? "#328a54" : "#72223e";
+    ctx.font = "11px monospace";
+
+    const char = chars[
+      Math.floor(Math.random() * chars.length)
+    ];
+
+    ctx.fillText(char, i * 18, y * 18);
+
+    if (y * 18 > canvas.height && Math.random() > .97) {
+      drops[i] = 0;
+    }
+
+    drops[i]++;
+  });
+
+  requestAnimationFrame(drawMatrix);
+}
+
+drawMatrix();
+
+
+/* =================================
+   ROSE MADE OF LETTERS
+================================= */
+
+const outerPetals = document.getElementById("outerPetals");
+const innerPetals = document.getElementById("innerPetals");
+const roseCentre = document.getElementById("roseCentre");
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+function svgElement(name, attributes = {}) {
+  const el = document.createElementNS(svgNS, name);
+
+  Object.entries(attributes).forEach(([key, value]) => {
+    el.setAttribute(key, value);
+  });
+
+  return el;
+}
+
+/* Each petal consists only of text lines. */
+
+function createPetal(parent, angle, scale, inner = false) {
+
+  const group = svgElement("g", {
+    transform:
+      `rotate(${angle} 200 205) translate(200 205) scale(${scale}) translate(-200 -205)`
+  });
+
+  const lineYs = inner
+    ? [112, 132, 152, 172, 190]
+    : [75, 100, 125, 150, 175, 198];
+
+  lineYs.forEach((y, i) => {
+
+    const halfWidth = inner
+      ? 17 + i * 5
+      : 12 + i * 8;
+
+    const path = svgElement("path", {
+      id: "roseLine_" + Math.random().toString(36).slice(2),
+      d: `M${200-halfWidth} ${y}
+          Q200 ${y-13} ${200+halfWidth} ${y}`,
+      fill: "none"
+    });
+
+    group.appendChild(path);
+
+    const text = svgElement("text", {
+      class: inner ? "rose-inner" : "rose-words"
+    });
+
+    const textPath = svgElement("textPath", {
+      href: "#" + path.id
+    });
+
+    textPath.textContent = inner
+      ? "I love you · I love you ·"
+      : "I love you · I love you · I love you";
+
+    text.appendChild(textPath);
+    group.appendChild(text);
+  });
+
+ 
